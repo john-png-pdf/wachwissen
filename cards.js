@@ -1,0 +1,131 @@
+// Bereiche wie im Feuerwehr-Lehrbuch (Kohlhammer) – Inhalte in eigenen Worten, Quellen: FwDV, DIN, BHKG NRW, MBO, AGBF.
+window.BEREICHE = [
+ {id:"A",t:"Rechtsgrundlagen und Organisation",c:"#f2a900"},
+ {id:"B",t:"Naturwissenschaftliche Grundlagen",c:"#b5c935"},
+ {id:"C",t:"Technische Grundlagen und Einsatztechnik",c:"#62a83a"},
+ {id:"D",t:"Feuerwehrbedarfsplanung",c:"#1f7a3a"},
+ {id:"E",t:"Allgemeine Einsatzlehre",c:"#138a7e"},
+ {id:"F",t:"Notfallmedizinische Grundlagen",c:"#1aa3d6"},
+ {id:"G",t:"Leitern bei der Feuerwehr",c:"#1d6fb5"},
+ {id:"H",t:"Brandbekämpfung",c:"#173a80"},
+ {id:"I",t:"Absturzsicherung",c:"#4b2f8f"},
+ {id:"J",t:"Technische Hilfeleistung",c:"#9a6bb8"},
+ {id:"K",t:"ABC-Einsatz und besondere Lagen",c:"#a3162d"},
+ {id:"L",t:"Vorbeugender Brandschutz",c:"#e2711d"}
+];
+// b=Bereich, k=Kapitel im Buch, q=Frage, a=Antwort (Zeilen mit \n)
+window.FW = [
+// A – Recht & Organisation
+{b:"A",k:2,q:"Welches Gesetz regelt in NRW Brandschutz, Hilfeleistung und Katastrophenschutz?",a:"Das BHKG – Gesetz über den Brandschutz, die Hilfeleistung und den Katastrophenschutz (seit 2016, löste das FSHG ab)."},
+{b:"A",k:2,q:"Wer sind nach BHKG die Aufgabenträger?",a:"Gemeinden: Brandschutz und Hilfeleistung (Feuerwehr unterhalten)\nKreise: überörtliche Aufgaben, Leitstelle, Katastrophenschutz (untere KatS-Behörde)\nLand: zentrale Aufgaben, Aufsicht, Ausbildung am IdF NRW"},
+{b:"A",k:3,q:"Welche Organisationsformen der öffentlichen Feuerwehr gibt es in NRW?",a:"Berufsfeuerwehr, Freiwillige Feuerwehr (ggf. mit hauptamtlichen Kräften) und Pflichtfeuerwehr. Daneben Werkfeuerwehren (nicht öffentlich)."},
+{b:"A",k:2,q:"Was sind FwDV und wer erarbeitet sie?",a:"Feuerwehr-Dienstvorschriften – bundeseinheitliche Muster, erarbeitet vom Ausschuss Feuerwehrangelegenheiten (AFKzV), in den Ländern per Erlass eingeführt."},
+{b:"A",k:4,q:"Welche Unfallverhütungsvorschrift gilt speziell für Feuerwehren?",a:"DGUV Vorschrift 49 „Feuerwehren“. Träger der gesetzlichen Unfallversicherung in NRW: Unfallkasse NRW."},
+// B – Naturwissenschaften
+{b:"B",k:7,q:"Welche Voraussetzungen müssen für eine Verbrennung erfüllt sein?",a:"Stoffliche: brennbarer Stoff + Sauerstoff im richtigen Mengenverhältnis\nEnergetische: ausreichende Zündenergie / Zündtemperatur\n(ggf. Katalysator) – fehlt eine Voraussetzung, gibt es keine Verbrennung."},
+{b:"B",k:7,q:"Nenne die Brandklassen nach DIN EN 2.",a:"A – feste, glutbildende Stoffe (Holz, Papier)\nB – flüssige oder flüssig werdende Stoffe (Benzin, Wachs)\nC – Gase (Propan, Methan)\nD – Metalle (Magnesium, Natrium)\nF – Speiseöle und -fette"},
+{b:"B",k:7,q:"Welche Löschwirkungen unterscheidet man?",a:"Ersticken (Sauerstoff verdrängen/trennen, Verdünnen)\nAbkühlen (Energie entziehen, unter Zündtemperatur)\nInhibition / antikatalytische Wirkung (Kettenreaktion unterbrechen, z. B. ABC-Pulver)"},
+{b:"B",k:7,q:"Was ist der Flammpunkt?",a:"Die niedrigste Temperatur, bei der sich über einer brennbaren Flüssigkeit so viele Dämpfe bilden, dass sie durch eine Zündquelle kurz entflammen."},
+{b:"B",k:7,q:"Was ist die Zündtemperatur?",a:"Die niedrigste Temperatur einer heißen Oberfläche, an der sich ein brennbarer Stoff (bzw. sein Gas-/Dampf-Luft-Gemisch) ohne Zündfunken selbst entzündet."},
+{b:"B",k:7,q:"Was bedeuten UEG und OEG?",a:"Untere und obere Explosionsgrenze: Konzentrationsbereich eines brennbaren Gases/Dampfes in Luft, in dem es zündfähig ist. Unter UEG zu mager, über OEG zu fett.\nBeispiele: Methan ca. 4,4–17 Vol.-%, Propan ca. 1,7–10,8 Vol.-%"},
+{b:"B",k:7,q:"Was passiert mit 1 Liter Wasser beim Verdampfen und warum löscht Wasser so gut?",a:"1 l Wasser ergibt ca. 1.700 l Dampf (bei 100 °C).\nHohe Wärmekapazität (4,19 kJ/kg·K) und sehr hohe Verdampfungswärme (ca. 2.257 kJ/kg) → starke Kühlwirkung; Dampf wirkt zusätzlich verdrängend."},
+{b:"B",k:7,q:"Unterschied Rauchdurchzündung (Flashover) und Rauchgasexplosion (Backdraft)?",a:"Flashover: Durch Wärmestrahlung entzünden sich schlagartig alle brennbaren Oberflächen im Raum – ausreichend Sauerstoff vorhanden.\nBackdraft: Sauerstoffarmer, unterventilierter Brand mit brennbaren Rauchgasen; bei plötzlicher Luftzufuhr (Tür öffnen) explosionsartige Durchzündung."},
+{b:"B",k:7,q:"Warnzeichen für einen drohenden Backdraft?",a:"Geschlossener Raum mit wenig sichtbaren Flammen, gelblich-grauer, pulsierender Rauch, Rauch tritt stoßweise an Ritzen aus / wird zurückgesaugt, verrußte, heiße Fenster, pfeifende Geräusche."},
+{b:"B",k:7,q:"Welche Verschäumungszahlen kennzeichnen Schwer-, Mittel- und Leichtschaum?",a:"Schwerschaum: VZ < 20\nMittelschaum: VZ 20–200\nLeichtschaum: VZ > 200"},
+{b:"B",k:6,q:"Wie viel Druck entspricht ca. 10 m Wassersäule?",a:"ca. 1 bar. Pro 10 m Höhenunterschied ändert sich der Druck um ca. 1 bar (wichtig für Steigleitungen und Förderstrecken)."},
+{b:"B",k:5,q:"Was ist Pyrolyse?",a:"Thermische Zersetzung organischer Stoffe unter Wärmeeinwirkung ohne (ausreichend) Sauerstoff – es entstehen brennbare Pyrolysegase."},
+// C – Technik
+{b:"C",k:12,q:"Was bedeutet die Bezeichnung FPN 10-2000?",a:"Feuerlöschkreiselpumpe Normaldruck: Nennförderdruck 10 bar, Nennförderstrom 2.000 l/min (bei 3 m geodätischer Saughöhe)."},
+{b:"C",k:12,q:"Warum braucht eine Feuerlöschkreiselpumpe eine Entlüftungseinrichtung?",a:"Kreiselpumpen sind nicht selbstansaugend – sie können keine Luft fördern. Die Entlüftungseinrichtung erzeugt den Unterdruck, damit Wasser in die Saugleitung steigt."},
+{b:"C",k:12,q:"Wie hoch ist die theoretische und praktische maximale Saughöhe?",a:"Theoretisch ca. 10 m (Luftdruck ≈ 10 m Wassersäule), praktisch wegen Reibung, Dampfdruck und Pumpenverlusten ca. 7,5 m."},
+{b:"C",k:11,q:"Was bedeutet DLA(K) 23-12?",a:"Drehleiter mit automatischem Bewegungsablauf (mit Korb): Nennrettungshöhe 23 m bei Nennausladung 12 m."},
+{b:"C",k:11,q:"Besatzung und Mindest-Löschwasser: LF 20 und HLF 20?",a:"Beide Gruppenbesatzung 1/8/9.\nLF 20: mind. 2.000 l Wasser\nHLF 20: mind. 1.600 l Wasser, zusätzlich erweiterte TH-Beladung"},
+{b:"C",k:13,q:"Welche Normen gelten für Schutzkleidung, Helm und Handschuhe?",a:"Schutzkleidung: DIN EN 469\nFeuerwehrhelm: DIN EN 443\nFeuerwehrhandschuhe: DIN EN 659\nFeuerwehrstiefel: DIN EN 15090"},
+{b:"C",k:14,q:"Wofür setzt man die Wärmebildkamera ein – und wo liegen ihre Grenzen?",a:"Einsatz: Personensuche, Orientierung im Rauch, Brandherd- und Glutnestsuche, Erkennen heißer Rauchschichten.\nGrenzen: sieht nicht durch Glas oder Wasser, Spiegelungen auf glatten Flächen, ersetzt keine Sicherungstechnik (Leine, Wand-/Bodenorientierung)."},
+{b:"C",k:15,q:"Wofür werden Mastwurf, Schotenstich und Zimmermannsschlag verwendet?",a:"Mastwurf: Befestigen an Stangen/Geräten (z. B. Strahlrohr hochziehen)\nSchotenstich: Verbinden zweier Leinen\nZimmermannsschlag: Anschlagen an Rundhölzern/Lasten, mit Halbschlag kombiniert"},
+// D – Bedarfsplanung
+{b:"D",k:16,q:"Wie lautet das Schutzziel der AGBF für den kritischen Wohnungsbrand?",a:"10 Funktionen innerhalb von 9,5 min nach Notrufeingang (≈ 8 min nach Alarmierung), weitere 6 Funktionen (insgesamt 16) nach 14,5 min. Erreichungsgrad: 95 %."},
+{b:"D",k:16,q:"Warum ist die Erträglichkeitsgrenze im Brandfall so wichtig?",a:"Ohne Rettung überleben Personen im Brandrauch nur ca. 13 min; die Reanimationsgrenze liegt bei ca. 17 min. Daraus leiten sich Hilfsfrist und Schutzziel ab."},
+// E – Einsatzlehre
+{b:"E",k:18,q:"Nenne die Phasen des Führungsvorgangs (FwDV 100).",a:"1. Lagefeststellung (Erkundung / Kontrolle)\n2. Planung (Beurteilung → Entschluss)\n3. Befehlsgebung\n…dann wieder Lagefeststellung (Kontrolle) – ein Regelkreis."},
+{b:"E",k:18,q:"Wie ist ein Einsatzbefehl aufgebaut?",a:"E – Einheit\nA – Auftrag\nM – Mittel\nZ – Ziel\nW – Weg\nBeispiel: „Angriffstrupp – zur Menschenrettung – mit erstem Rohr – in das 1. OG – über den Treppenraum – vor!“"},
+{b:"E",k:18,q:"Was gehört zur Lagebeurteilung?",a:"Gefahren erkennen (AAAA C EEEE), Gefährdete bestimmen (Menschen, Tiere, Umwelt, Sachwerte), Abwehrmöglichkeiten abwägen, Vor- und Nachteile vergleichen, Entschluss fassen."},
+{b:"E",k:19,q:"Wofür steht das Gefahrenschema AAAA C EEEE?",a:"Atemgifte, Angstreaktion, Ausbreitung, Atomare Gefahren\nChemische Stoffe\nErkrankung/Verletzung, Explosion, Elektrizität, Einsturz"},
+{b:"E",k:19,q:"Welche Sicherheitsabstände gelten beim Löschen in elektrischen Anlagen (CM-Strahlrohr, DIN VDE 0132)?",a:"Niederspannung (bis 1 kV): Sprühstrahl 1 m, Vollstrahl 5 m\nHochspannung (über 1 kV): Sprühstrahl 5 m, Vollstrahl 10 m"},
+{b:"E",k:17,q:"Was bedeuten die FMS-Status 1–8?",a:"1 einsatzbereit über Funk\n2 einsatzbereit auf Wache\n3 Einsatz übernommen\n4 Ankunft am Einsatzort\n5 Sprechwunsch\n6 nicht einsatzbereit\n7 Patient aufgenommen\n8 am Transportziel\n(0 = priorisierter Sprechwunsch)"},
+{b:"E",k:17,q:"Was sind TMO und DMO im BOS-Digitalfunk?",a:"TMO (Trunked Mode Operation): Netzbetrieb über Basisstationen.\nDMO (Direct Mode Operation): Direktbetrieb Gerät-zu-Gerät ohne Netz, z. B. für Atemschutztrupps an der Einsatzstelle."},
+{b:"E",k:20,q:"Welche Führungsstufen kennt die FwDV 100?",a:"A – Führen ohne Führungseinheit (Trupp, Staffel, Gruppe, Zug)\nB – Führen mit örtlichen Führungseinrichtungen\nC – Führen mit einer Führungsgruppe\nD – Führen mit einem Führungsstab"},
+{b:"E",k:20,q:"Taktische Einheiten: Stärke von Staffel und Gruppe?",a:"Staffel: 1/5/6 (Führer / Mannschaft / Gesamt)\nGruppe: 1/8/9"},
+// F – Notfallmedizin (FW-Grundlagen)
+{b:"F",k:22,q:"Wie läuft die Basisreanimation beim Erwachsenen ab (ERC)?",a:"Bewusstsein prüfen → Hilfe rufen → Atemwege freimachen → Atmung max. 10 s prüfen → 112 / Notruf → 30 Kompressionen : 2 Beatmungen, Frequenz 100–120/min, Tiefe 5–6 cm, AED so früh wie möglich."},
+{b:"F",k:22,q:"Was bedeutet das ABCDE-Schema?",a:"A – Airway (Atemweg)\nB – Breathing (Belüftung)\nC – Circulation (Kreislauf, Blutungen)\nD – Disability (Neurologie, BZ)\nE – Exposure/Environment (Entkleiden, Wärmeerhalt)"},
+// G – Leitern
+{b:"G",k:23,q:"Bis zu welcher Brüstungshöhe kann der 2. Rettungsweg über tragbare Leitern sichergestellt werden?",a:"Bis ca. 8 m Brüstungshöhe (4-teilige Steckleiter). Darüber ist ein Hubrettungsfahrzeug (DLK 23-12) nötig."},
+{b:"G",k:24,q:"In welchem Winkel werden tragbare Leitern angestellt?",a:"Anstellwinkel 65–75°. Faustregel: Abstand Leiterfuß zur Wand ≈ ¼ der Leiterlänge."},
+{b:"G",k:25,q:"Was muss bei der Aufstellung einer Drehleiter beachtet werden?",a:"Tragfähiger, möglichst ebener Untergrund, Abstützung voll ausfahren, Abstand zu Freileitungen, Hindernisse (Bäume, Leitungen) und Aufstellflächen nach Feuerwehrplan/DIN 14090 beachten."},
+// H – Brandbekämpfung
+{b:"H",k:28,q:"Welche Funktionen hat eine Gruppe nach FwDV 3?",a:"Gruppenführer, Maschinist, Melder, Angriffstrupp (2), Wassertrupp (2), Schlauchtrupp (2) = 1/8/9."},
+{b:"H",k:28,q:"Grundaufgaben der Trupps im Löscheinsatz?",a:"Angriffstrupp: Menschenrettung, Brandbekämpfung mit dem ersten Rohr\nWassertrupp: Wasserversorgung, Sicherheitstrupp bei Atemschutz\nSchlauchtrupp: verlegt Schlauchleitungen, unterstützt, ggf. zweites Rohr\nMaschinist: Fahrzeug, Pumpe, Aggregate\nMelder: Verbindung, Aufgaben nach Weisung des GF"},
+{b:"H",k:28,q:"Unterschied Einsatz mit und ohne Bereitstellung?",a:"Ohne Bereitstellung: Lage ist klar, GF gibt sofort Einsatzbefehle.\nMit Bereitstellung: Lage unklar – Wasserversorgung und Verteiler werden hergestellt, Trupps rüsten sich aus und warten auf den Einsatzbefehl."},
+{b:"H",k:29,q:"Was bedeuten FBF, FAT und FSD an einer Brandmeldeanlage?",a:"FBF – Feuerwehr-Bedienfeld (Steuern, z. B. Akustik ab, Rückstellen)\nFAT – Feuerwehr-Anzeigetableau (zeigt ausgelöste Meldergruppen)\nFSD – Feuerwehr-Schlüsseldepot (Objektschlüssel)"},
+{b:"H",k:30,q:"Wie wird eine Tür zu einem Brandraum geöffnet?",a:"Tür auf Wärme prüfen (Wärmebildkamera / Handrücken), seitlich und tief in Deckung gehen, Türsicherung (Schlauch/Fuß), kurz öffnen, Rauchschicht mit kurzen Sprühstößen kühlen, Tür schließen und Wirkung beobachten, dann vorgehen."},
+{b:"H",k:30,q:"Welche Anzeichen deuten auf einen bevorstehenden Flashover?",a:"Starke Wärmestrahlung von oben, Rauchschicht sinkt ab und wird dichter, Rollover (Flammenzungen im Rauch), Pyrolyse von Oberflächen, plötzlicher Temperaturanstieg."},
+{b:"H",k:30,q:"Durchflussmengen bei Mehrzweckstrahlrohren (CM/BM)?",a:"CM: mit Mundstück ca. 100 l/min, ohne ca. 200 l/min\nBM: mit Mundstück ca. 200 l/min, ohne ca. 400 l/min\n(bei ca. 5 bar Strahlrohrdruck)"},
+{b:"H",k:31,q:"Voraussetzungen für Atemschutzgeräteträger (FwDV 7)?",a:"Mind. 18 Jahre, arbeitsmedizinische Vorsorge (ehem. G 26.3), erfolgreicher Atemschutzlehrgang, jährliche Unterweisung und Belastungsübung (Übungsstrecke), jährliche Einsatzübung oder Einsatz unter Atemschutz."},
+{b:"H",k:31,q:"Wann kontrolliert der Atemschutztrupp den Flaschendruck?",a:"Beim Erreichen des Einsatzziels und in regelmäßigen Abständen; die Atemschutzüberwachung erinnert nach 1/3 und 2/3 der zu erwartenden Einsatzzeit. Für den Rückweg doppelt so viel Luft einplanen wie für den Hinweg."},
+{b:"H",k:31,q:"Luftvorrat einer 6,8-l-Flasche mit 300 bar?",a:"6,8 l × 300 bar ≈ 2.040 l Luft. Bei schwerer Arbeit ca. 40 l/min Verbrauch → theoretisch rund 30 min (ohne Reserve)."},
+{b:"H",k:31,q:"Bei welchem Restdruck spricht die Warneinrichtung am Pressluftatmer an?",a:"Bei ca. 55 ± 5 bar."},
+{b:"H",k:32,q:"Wie lautet die Notfallmeldung eines Atemschutztrupps?",a:"„Mayday, Mayday, Mayday – hier [Funkrufname]“ + Standort (Wo?) + Lage (Was ist passiert?) + Bedarf. Der Einsatzleiter setzt sofort den Sicherheitstrupp ein."},
+{b:"H",k:32,q:"Was ist der Sicherheitstrupp?",a:"Ein mit Atemschutz ausgerüsteter, einsatzbereiter Trupp, der für Notfälle der vorgehenden Atemschutztrupps bereitsteht (in der Gruppe in der Regel der Wassertrupp)."},
+{b:"H",k:33,q:"Grundregeln der Überdruckbelüftung?",a:"Abluftöffnung schaffen, bevor belüftet wird. Abluftöffnung mindestens so groß wie die Zuluftöffnung (ideal 1–2×). Lüfterkegel muss die Zuluftöffnung abdecken (ca. 2–3 m Abstand). Nur in Abstimmung mit dem Angriffstrupp."},
+{b:"H",k:34,q:"Wie liest man ein Hydrantenhinweisschild (DIN 4066)?",a:"Oben: Nennweite der Versorgungsleitung (mm). Darunter: Entfernung zum Hydranten in m – links/rechts vom Schild und nach vorne/hinten."},
+{b:"H",k:34,q:"Welche Schlauchgrößen gibt es und welche Durchmesser haben sie?",a:"A: 110 mm · B: 75 mm · C: 52 mm bzw. 42 mm · D: 25 mm"},
+{b:"H",k:35,q:"Ab wann gilt ein Gebäude als Hochhaus?",a:"Wenn der Fußboden mindestens eines Aufenthaltsraums mehr als 22 m über der Geländeoberfläche liegt."},
+{b:"H",k:35,q:"Besondere Gefahren bei Bränden von E-Fahrzeugen?",a:"Thermisches Durchgehen der Lithium-Ionen-Batterie, Wiederentzündung (auch nach Stunden), toxische Gase (u. a. Fluorwasserstoff), Hochvolt-Gefahr (orangefarbene Leitungen). Rettungskarte nutzen, viel Wasser zur Kühlung, Nachkontrolle."},
+{b:"H",k:35,q:"Was ist bei Tiefgaragenbränden besonders gefährlich?",a:"Extreme Verrauchung und Hitzestau, schlechte Orientierung, lange Angriffswege, Rauchabzug schwierig, mögliche E-Fahrzeuge und Gasfahrzeuge, Einsturzgefahr durch Abplatzungen am Beton."},
+{b:"H",k:37,q:"Warum ist Löschwasserrückhaltung wichtig?",a:"Kontaminiertes Löschwasser kann Gewässer, Kanalisation und Boden verschmutzen. Maßnahmen: Kanaleinläufe abdichten, Auffangbecken/-wannen, Rückhalteanlagen im Objekt nutzen, Wasserbehörde informieren."},
+// I – Absturzsicherung
+{b:"I",k:39,q:"Ab wann ist eine Absturzsicherung erforderlich?",a:"Grundsätzlich bei Absturzgefahr (z. B. Arbeiten an Kanten, auf Dächern, an Böschungen). Halten (Kante gar nicht erreichen) hat Vorrang vor Auffangen (Sturz wird abgefangen)."},
+{b:"I",k:41,q:"Unterschied zwischen Halten und Auffangen?",a:"Halten: Die Person kann den Absturzbereich gar nicht erreichen (Rückhaltesystem).\nAuffangen: Ein Sturz ist möglich und wird durch Auffangsystem mit Falldämpfer abgefangen – höhere Belastung, Hängetrauma beachten."},
+// J – Technische Hilfe
+{b:"J",k:44,q:"Wie gliedert sich die Rettung nach einem Verkehrsunfall?",a:"Erkunden → Sichern (Brandschutz, Verkehr, Fahrzeug stabilisieren) → Zugang schaffen (Erstöffnung, Erstversorgung) → Befreien (Versorgungs- und Rettungsöffnung) → Rettung/Transport. Patientengerecht in Absprache mit dem Rettungsdienst."},
+{b:"J",k:45,q:"Was bedeuten innerer und äußerer Arbeitskreis bei der technischen Rettung?",a:"Innerer Arbeitskreis (ca. 5 m): nur die am Patienten und Fahrzeug arbeitenden Kräfte und das gerade benötigte Gerät.\nÄußerer Arbeitskreis (ca. 10 m): Geräteablage, Trümmerablage, Bereitstellung."},
+{b:"J",k:48,q:"Welche Sicherheitsabstände gelten zu nicht ausgelösten Airbags?",a:"Faustregel 30-60-90: Seitenairbag 30 cm, Fahrerairbag 60 cm, Beifahrerairbag 90 cm."},
+{b:"J",k:48,q:"Was ist die „Golden Hour“ bzw. „Platinum Ten Minutes“?",a:"Golden Hour: Schwerverletzte sollten innerhalb von ca. 60 min nach dem Unfall in der Klinik definitiv versorgt sein.\nPlatinum Ten Minutes: Die Versorgungszeit an der Einsatzstelle soll so kurz wie möglich sein (Ziel ca. 10 min am Patienten)."},
+{b:"J",k:46,q:"Wie wird eine Einsatzstelle auf der Straße abgesichert?",a:"Fahrzeug als Schutzschild schräg stellen, Warnblinker und blaues Blinklicht, Warnkleidung, Warndreiecke/Leitkegel und Blitzleuchten in ausreichendem Abstand (je nach Geschwindigkeit – auf der Autobahn mehrere hundert Meter), ggf. Polizei."},
+// K – ABC
+{b:"K",k:55,q:"Wie ist die orangefarbene Warntafel aufgebaut?",a:"Oben: Gefahrnummer (Kemler-Zahl)\nUnten: UN-Nummer (Stoffnummer)\nBeispiel: 33 / 1203 = Benzin"},
+{b:"K",k:55,q:"Was bedeuten die Ziffern der Gefahrnummer?",a:"2 Gas · 3 entzündbare Flüssigkeit · 4 entzündbarer Feststoff · 5 oxidierend · 6 giftig · 7 radioaktiv · 8 ätzend · 9 spontane heftige Reaktion · 0 ohne Bedeutung\nVerdopplung = Verstärkung, X davor = reagiert gefährlich mit Wasser."},
+{b:"K",k:57,q:"Wofür steht die GAMS-Regel?",a:"G – Gefahr erkennen\nA – Absperren\nM – Menschenrettung durchführen\nS – Spezialkräfte nachfordern"},
+{b:"K",k:56,q:"Welche Abstände gelten im ABC-Einsatz (Anhalt FwDV 500)?",a:"Gefahrenbereich: ca. 50 m Radius um die Gefahrenquelle\nAbsperrbereich: ca. 100 m\nAnfahrt und Aufstellung möglichst mit dem Wind im Rücken."},
+{b:"K",k:56,q:"Was unterscheidet die Gefahrengruppen I, II und III?",a:"GG I: Einsatz ohne Sonderausrüstung und Messung möglich\nGG II: Sonderausrüstung und Messung nötig\nGG III: Sonderausrüstung, Messung und Fachberater nötig"},
+{b:"K",k:62,q:"Welche Dosisrichtwerte gelten für Einsatzkräfte (Strahlenschutz)?",a:"15 mSv: pro Einsatz zum Schutz von Sachwerten\n100 mSv: Menschenrettung, Abwehr großer Gefahren (einmal im Jahr)\n250 mSv: Menschenrettung (einmal im Leben)\nNicht für Personen unter 18 Jahren und Schwangere."},
+{b:"K",k:54,q:"Wie schützt man sich vor ionisierender Strahlung?",a:"Abstand halten, Aufenthaltsdauer kurz, Abschirmung nutzen, Aufnahme (Inkorporation) verhindern – Atemschutz, Kontamination vermeiden."},
+{b:"K",k:63,q:"Was gehört zur Einsatzstellenhygiene?",a:"Schwarz-Weiß-Trennung, kontaminierte Kleidung vor Ort ablegen und verpackt transportieren, Hände- und Hautreinigung, nicht essen/trinken/rauchen vor Reinigung, Einsatzhygiene nach Brandeinsatz (Brandrauch ist krebserregend)."},
+{b:"K",k:61,q:"Welche giftigen Hauptbestandteile hat Brandrauch?",a:"Kohlenmonoxid (CO), Blausäure (HCN), Chlorwasserstoff (HCl), Stickoxide, Ruß- und Feinpartikel, krebserregende PAK. Brandrauch ist immer als Atemgift zu betrachten."},
+// L – Vorbeugender Brandschutz
+{b:"L",k:66,q:"Welche Gebäudeklassen kennt die Musterbauordnung?",a:"GK 1: freistehend, Höhe ≤ 7 m, max. 2 Nutzungseinheiten ≤ 400 m² (sowie land-/forstwirtschaftliche Gebäude)\nGK 2: Höhe ≤ 7 m, max. 2 NE ≤ 400 m²\nGK 3: sonstige Gebäude ≤ 7 m\nGK 4: Höhe ≤ 13 m, NE je ≤ 400 m²\nGK 5: sonstige Gebäude inkl. unterirdische\n(Höhe = Fußboden des höchsten Aufenthaltsraums)"},
+{b:"L",k:66,q:"Was bedeuten feuerhemmend, hochfeuerhemmend und feuerbeständig?",a:"feuerhemmend: mind. 30 min Feuerwiderstand (F 30)\nhochfeuerhemmend: mind. 60 min (F 60)\nfeuerbeständig: mind. 90 min (F 90)"},
+{b:"L",k:66,q:"Warum braucht jede Nutzungseinheit zwei Rettungswege?",a:"Fällt ein Rettungsweg durch Rauch oder Feuer aus, bleibt der zweite. Der 1. ist baulich (notwendige Treppe), der 2. kann über Leitern der Feuerwehr oder eine weitere Treppe führen."},
+{b:"L",k:68,q:"Nach welcher Norm werden Feuerwehrpläne erstellt?",a:"DIN 14095 – Feuerwehrpläne für bauliche Anlagen."},
+{b:"L",k:67,q:"Was ist ein Brandsicherheitswachdienst?",a:"Vorbeugende Anwesenheit der Feuerwehr bei Veranstaltungen mit erhöhter Brandgefahr (z. B. in Versammlungsstätten): Überwachung, Brände verhüten, Entstehungsbrände bekämpfen, Feuerwehr alarmieren, Räumung unterstützen."}
+];
+
+// Rettungsdienst – ergänzende Karten aus dem Begleitheft 2026/2027 (Gemeinsames Kompendium Rettungsdienst)
+window.RD = [
+{t:"Allgemein",q:"Wie lautet die 6-R-Regel?",a:"Richtiger Patient · richtiges Medikament · richtige Dosierung · richtiger Zeitpunkt · richtige Konzentration · richtige Applikationsart"},
+{t:"Allgemein",q:"Checkliste vor jeder Medikamentengabe durch NotSan?",a:"Notarztruf nach lokalem NA-Indikationskatalog\nAufklärung und Einwilligung (BPR Aufklärung)\n6-R-Regel\nSpritzen beschriften (ISO-Etiketten)\nDoppelkontrolle (4-Augen-Prinzip, „read back“)"},
+{t:"Allgemein",q:"Wie sind die „keine Anwendung“-Kriterien der SAA für NotSan zu verstehen?",a:"Als absolute Kontraindikationen, solange der NotSan ohne (tele-)notärztliche Unterstützung tätig ist."},
+{t:"Reanimation",q:"Was sind die reversiblen Ursachen eines Kreislaufstillstands (HITS)?",a:"5 H: Hypoxie · Hypovolämie · Hypo-/Hyperkaliämie · Hypoglykämie · Hypo-/Hyperthermie\nHITS: Herzbeuteltamponade · Intoxikation · Thromboembolie (koronar/pulmonal) · Spannungspneumothorax"},
+{t:"Reanimation",q:"ROSC-Initialcheck nach ABCDE?",a:"A: Atemweg gesichert? Lage, Cuffdruck, Kapnographie\nB: beide Lungen belüftet? Normoventilation (etCO2), Hyperoxie vermeiden\nC: Puls, RR, 12-Kanal-EKG, Zugänge, Katecholamine\nD: Erwachen, Pupillen, GCS, BZ\nE: Temperatur, Untersuchung, Transportziel (PCI)"},
+{t:"Atmung",q:"Welche SpO2-Zielbereiche gelten bei der Sauerstoffgabe?",a:"Ohne Hyperkapnierisiko: 92–96 %\nMit Hyperkapnierisiko (COPD, Mukoviszidose, Thoraxdeformität, neuromuskuläre Erkrankung, BMI > 40): 88–92 %"},
+{t:"Atmung",q:"Kontraindikationen für NIV/CPAP?",a:"Bewusstlos oder unkooperativ, Maskenintoleranz · fehlende Spontanatmung / Schnappatmung · Spannungspneumothorax · Atemwegsverlegung, Erbrechen, GI-Blutung, Ileus · Gesichtsverletzung mit Blutung/Fraktur · Schock / RRsyst < 90 mmHg"},
+{t:"Atmung",q:"Abbruchkriterien bei NIV?",a:"Zunehmende respiratorische Erschöpfung, zunehmende Kreislaufdepression, zunehmende Bewusstseinstrübung, Intoleranz der Maßnahme."},
+{t:"Atmung",q:"NIV-Starteinstellung bei führender Hypoxie (z. B. Lungenödem)?",a:"Hochdosiert O2 (FiO2 1,0), PEEP 5 mbar, PS 0 mbar – dann PEEP schrittweise auf 7 und 10 mbar nach SpO2 steigern."},
+{t:"Opioide",q:"Symptomtrias einer Opioid-Überdosierung?",a:"Atemdepression · Bewusstseinsstörung · Miosis (bei anhaltender Hypoxie auch Mydriasis möglich)"},
+{t:"Opioide",q:"Stufenvorgehen bei Opioid-Überdosierung?",a:"1. Kommandoatmung\n2. Esmarch-Handgriff, O2\n3. Beutel-Masken-Beatmung\n4. ggf. Atemwegssicherung, kontrollierte Beatmung\n5. Ultima ratio: Naloxon titrieren (0,1 mg alle 2 min i.v.)"},
+{t:"Übergabe",q:"Wofür steht SINNHAFT?",a:"S – Start: Ruhe, Face-to-Face\nI – Identifikation (Name, Alter, Geschlecht)\nN – Notfallereignis (was, wie, wann, wo)\nN – Notfallpriorität nach ABCDE\nH – Handlungen (Maßnahmen, Dosis, Wirkung)\nA – Anamnese (Allergien, Medikation, Vorerkrankungen)\nF – Fazit (Wiederholung durch Klinikpersonal)\nT – Teamfragen"},
+{t:"Schockraum",q:"Nenne Non-Trauma-Schockraumkriterien für B und C.",a:"B: SpO2 ≤ 85 % unter Raumluft bzw. ≤ 90 % unter 6 l O2, AF ≤ 6 oder ≥ 30/min, drohende Erschöpfung, Inhalationstrauma\nC: RRsys < 80 mmHg, HF ≤ 40 oder ≥ 180/min, Kreislaufstillstand oder ROSC, STEMI (je nach Region direkt ins Herzkatheterlabor)"},
+{t:"Schockraum",q:"Was sind die qSOFA-Kriterien?",a:"GCS < 15 (Vigilanzminderung) · AF ≥ 22/min · RRsys ≤ 100 mmHg. Ab 2 Punkten: V.a. Sepsis → Schockraumindikation."},
+{t:"Narkose",q:"Welche Medikamente werden zur Narkose vorbereitet (Reihenfolge Checkliste)?",a:"1. Analgetikum 2. Narkotikum 3. Muskelrelaxans 4. Sedativum 5. Notfallmedikamente (Atropin, Adrenalin, Akrinor) – vollständig, beschriftet, Double-Check."}
+];

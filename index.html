@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wachwissen</title>
+<meta name="claude:search" content="Karteikarten-App zum Lernen für Feuerwehr und Rettungsdienst mit Wiederholung in Abständen. Man lernt Karten zu Brandschutz-Kapiteln und Notfallmedikamenten, schlägt Dosierungen und Kontraindikationen nach und sieht seinen Lernfortschritt. Rotes Kopfband, weiße Karten, für das Handy gebaut.">
+<meta name="theme-color" content="#b0121b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ec,#121214);--card:light-dark(#fff,#1d1d21);--ink:light-dark(#1a1a1c,#f1efea);--mute:light-dark(#5e5b57,#a8a49d);--line:light-dark(#e2ddd5,#2e2e34);--red:#b0121b;--red2:light-dark(#8c0d14,#e0353d);--hi:#ffd21f;--ok:#1f8a4c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:76px}
+h1,h2,h3,.cond{font-family:"Barlow Condensed",Barlow,system-ui,sans-serif;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:10px 16px;background:var(--card);border:1px solid var(--line)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+header{background:var(--red);color:#fff;padding:18px 16px 22px}
+header .in{max-width:720px;margin:auto;display:flex;align-items:end;justify-content:space-between;gap:12px}
+header h1{font-size:34px;letter-spacing:.5px}
+header p{margin:4px 0 0;opacity:.85;font-size:14px}
+main{max-width:720px;margin:auto;padding:16px}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{border:0;border-radius:0;background:none;font:600 13px Barlow,sans-serif;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;min-height:60px}
+nav button svg{width:24px;height:24px}
+nav button[aria-current=page]{color:var(--red2)}
+.hero{background:var(--card);border-radius:18px;padding:20px;border:1px solid var(--line);display:grid;gap:14px}
+.big{font:700 64px/1 "Barlow Condensed",sans-serif;color:var(--red2)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.primary{background:var(--red);color:#fff;border-color:var(--red);font-weight:600;font-size:18px;padding:12px 22px}
+.sec{margin-top:26px}
+.sec h2{font-size:24px;margin-bottom:10px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.chip{flex:none;border-radius:999px;min-height:38px;padding:6px 14px;font-size:14px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar{display:grid;grid-template-columns:34px minmax(0,1fr) 52px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.tag{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;color:#fff;font:700 17px "Barlow Condensed",sans-serif}
+.track{position:relative;height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:4px}
+.track i{display:block;height:100%;background:var(--ok)}
+.num{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
+.flash{background:var(--card);border-radius:20px;border:1px solid var(--line);min-height:52vh;display:flex;flex-direction:column;overflow:hidden}
+.flash .top{padding:12px 16px;font-size:14px;font-weight:600;color:#fff;display:flex;justify-content:space-between;gap:10px}
+.flash .q{padding:22px 18px 8px;font:600 24px/1.2 "Barlow Condensed",sans-serif}
+.flash .a{padding:6px 18px 18px;white-space:pre-line;font-size:17px;border-top:1px dashed var(--line);margin:8px 18px 0;padding-left:0;padding-right:0}
+.flash .a ul{margin:6px 0;padding-left:20px}
+.flash .spacer{flex:1}
+.grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.grades button{display:flex;flex-direction:column;align-items:center;line-height:1.1;font-weight:600}
+.grades small{font-weight:400;color:var(--mute);font-size:13px}
+.g1{border-color:#c2410c}.g4{border-color:var(--ok)}
+.show{width:100%;margin-top:12px;font-size:18px;background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600;min-height:54px}
+.meta{color:var(--mute);font-size:14px}
+input[type=search]{width:100%;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);min-height:48px}
+.list button{width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;border-radius:14px;padding:12px 14px}
+.list b{font-weight:600}
+.ok{color:var(--ok);font-size:13px;font-weight:600;white-space:nowrap}
+.med h2{font-size:34px}
+.med section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px}
+.med h3{font-size:19px;margin-bottom:4px}
+.med ul{margin:0;padding-left:20px}
+.med .dos{border-color:var(--red2);border-width:2px}
+.ki h3{color:var(--red2)}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+.check{display:flex;gap:10px;align-items:center;margin-top:12px;font-weight:600;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:48px}
+.check input{width:22px;height:22px;accent-color:var(--ok)}
+.res{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.res .a{white-space:pre-line;color:var(--mute);font-size:15px;margin-top:4px}
+textarea{width:100%;min-height:120px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:10px;font-size:14px}
+.done{text-align:center;padding:40px 16px}
+@media(prefers-reduced-motion:no-preference){.flash{animation:in .18s ease-out}@keyframes in{from{transform:translateY(6px);opacity:.6}}}
+</style>
+</head>
+<body>
+<header><div class="in"><div><h1>Wachwissen</h1><p>Feuerwehr · Rettungsdienst NRW · Ziel B3</p></div><div class="cond" id="hstat" style="font-size:18px;text-align:right"></div></div></header>
+<main id="view"></main>
+<nav aria-label="Hauptnavigation">
+ <button data-v="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Start</button>
+ <button data-v="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="15" height="13" rx="2"/><path d="M7 2h13a1 1 0 0 1 1 1v12"/></svg>Lernen</button>
+ <button data-v="meds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="3"/><path d="M7 12h10M12 6v3"/></svg>Medikamente</button>
+ <button data-v="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Suche</button>
+</nav>
+<script src="meds.js"></script>
+<script src="cards.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const DAY=864e5;
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()};
+const hash=s=>{let h=5381;for(const c of s)h=(h*33^c.charCodeAt(0))>>>0;return h.toString(36)};
+
+// ---------- Karten aufbauen ----------
+const BER=Object.fromEntries(BEREICHE.map(b=>[b.id,b]));
+const CARDS=[];
+FW.forEach(c=>CARDS.push({id:"fw-"+hash(c.q),deck:"fw",b:c.b,label:`${c.b} · Kap. ${c.k} · ${BER[c.b].t}`,color:BER[c.b].c,q:c.q,a:c.a}));
+RD.forEach(c=>CARDS.push({id:"rd-"+hash(c.q),deck:"rd",b:"RD",label:`Rettungsdienst · ${c.t}`,color:"#b0121b",q:c.q,a:c.a}));
+const li=a=>"<ul>"+a.map(x=>`<li>${esc(x)}</li>`).join("")+"</ul>";
+MEDS.forEach(m=>{
+ const L=`Medikament · ${m.n}`;
+ CARDS.push({id:`med-${m.id}-i`,deck:"med",b:"MED",med:m.id,label:L,color:"#7a0c12",q:`${m.n}: Indikationen?`,html:li(m.i)});
+ CARDS.push({id:`med-${m.id}-d`,deck:"med",b:"MED",med:m.id,label:L,color:"#7a0c12",q:`${m.n}: Dosierung?`,html:li(m.d)});
+ if(!/^entfällt|^—/.test(m.k[0]||"")) CARDS.push({id:`med-${m.id}-k`,deck:"med",b:"MED",med:m.id,label:L,color:"#7a0c12",q:`${m.n}: Wann keine Anwendung durch NotSan?`,html:li(m.k)});
+ if(m.a.length&&!/^(Keine|entfällt)$/.test(m.a[0])) CARDS.push({id:`med-${m.id}-a`,deck:"med",b:"MED",med:m.id,label:L,color:"#7a0c12",q:`${m.n}: Altersbegrenzung?`,html:li(m.a)});
+ CARDS.push({id:`med-${m.id}-g`,deck:"med",b:"MED",med:m.id,label:L,color:"#7a0c12",q:`Zu welcher Gruppe gehört ${m.n} und welche UAW sind wichtig?`,html:`<p><b>${esc(m.g)}</b></p>`+li(m.u)});
+});
+const byId=Object.fromEntries(CARDS.map(c=>[c.id,c]));
+
+// ---------- Speicher ----------
+const KEY="wachwissen.v1";
+let S={cards:{},checked:{},newPerDay:20,log:{}};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const st=id=>S.cards[id];
+const isDue=id=>{const s=st(id);return s&&s.due<=Date.now()};
+const isNew=id=>!st(id);
+const newToday=()=>S.log[today()]||0;
+
+// ---------- Wiederholung in Abständen (vereinfachtes SM-2) ----------
+function schedule(id,g,peek){
+ const s=Object.assign({ivl:0,ease:2.5,reps:0,lapses:0},st(id)||{});
+ let ivl;
+ if(g===1){ivl=0;s.ease=Math.max(1.3,s.ease-.2);s.lapses++}
+ else if(g===2){ivl=s.ivl?Math.max(1,Math.round(s.ivl*1.2)):1;s.ease=Math.max(1.3,s.ease-.15)}
+ else if(g===3){ivl=s.ivl?Math.round(s.ivl*s.ease):(s.reps?3:1)}
+ else{ivl=s.ivl?Math.round(s.ivl*s.ease*1.3):4;s.ease+=.15}
+ if(peek)return ivl;
+ const wasNew=!st(id);
+ s.ivl=ivl;s.reps++;s.due=ivl?today()+ivl*DAY:Date.now()+6e5;
+ S.cards[id]=s;if(wasNew)S.log[today()]=newToday()+1;save();
+}
+const fmt=d=>d===0?"10 min":d===1?"1 Tag":d<30?d+" Tage":d<365?Math.round(d/30)+" Mon.":Math.round(d/365*10)/10+" J.";
+
+// ---------- Filter ----------
+const DECKS=[{id:"all",t:"Alles"},{id:"fw",t:"Feuerwehr"},{id:"med",t:"Medikamente"},{id:"rd",t:"Rettungsdienst"},...BEREICHE.map(b=>({id:"B:"+b.id,t:b.id+" · "+b.t}))];
+let deck="all";
+const inDeck=c=>deck==="all"||c.deck===deck||deck==="B:"+c.b;
+
+// ---------- Ansichten ----------
+let view="home",queue=[],cur=null,shown=false;
+function go(v){view=v;document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-current",b.dataset.v===v?"page":"false"));render();scrollTo(0,0)}
+function stats(){
+ const due=CARDS.filter(c=>isDue(c.id)).length;
+ const seen=CARDS.filter(c=>!isNew(c.id)).length;
+ const sure=CARDS.filter(c=>(st(c.id)?.ivl||0)>=7).length;
+ return{due,seen,sure,newLeft:Math.max(0,S.newPerDay-newToday())};
+}
+function header(){const s=stats();$("#hstat").innerHTML=`${s.sure}/${CARDS.length}<br><span style="font-size:13px;opacity:.85">sicher</span>`}
+
+function home(){
+ const s=stats();
+ const avail=Math.min(s.newLeft,CARDS.filter(c=>isNew(c.id)).length);
+ const groups=[...BEREICHE.map(b=>({k:b.id,t:b.t,c:b.c,f:x=>x.b===b.id})),{k:"Rx",t:"Medikamente (SAA)",c:"#7a0c12",f:x=>x.deck==="med"},{k:"RD",t:"Rettungsdienst allgemein",c:"#b0121b",f:x=>x.deck==="rd"}];
+ return `<div class="hero">
+  <div class="row" style="justify-content:space-between;align-items:end">
+   <div><div class="meta">Heute fällig</div><div class="big">${s.due}</div></div>
+   <div style="text-align:right"><div class="meta">Neue Karten heute</div><div class="cond" style="font-size:34px">${avail}</div></div>
+  </div>
+  <button class="primary" id="start">${s.due+avail?"Jetzt lernen":"Alles erledigt – frei lernen"}</button>
+  <div class="meta">${s.seen} von ${CARDS.length} Karten gesehen · ${s.sure} sitzen sicher (Abstand ≥ 7 Tage)</div>
+ </div>
+ <div class="sec"><h2>Fortschritt nach Bereich</h2>
+ ${groups.map(g=>{const cs=CARDS.filter(g.f);if(!cs.length)return"";const ok=cs.filter(c=>(st(c.id)?.ivl||0)>=7).length,sn=cs.filter(c=>!isNew(c.id)).length;
+  return `<div class="bar"><span class="tag" style="background:${g.c}">${g.k}</span><div>${esc(g.t)}<div class="track"><i style="width:${Math.round(sn/cs.length*100)}%;opacity:.35;position:absolute"></i><i style="width:${Math.round(ok/cs.length*100)}%"></i></div></div><span class="num">${sn}/${cs.length}</span></div>`}).join("")}
+ </div>
+ <div class="sec"><h2>Einstellungen</h2>
+  <label class="row">Neue Karten pro Tag <select id="npd">${[10,20,30,50,100].map(n=>`<option ${n==S.newPerDay?"selected":""}>${n}</option>`).join("")}</select></label>
+  <details style="margin-top:12px"><summary style="min-height:44px;display:flex;align-items:center;font-weight:600">Fortschritt sichern / übertragen</summary>
+   <p class="meta">Kopiere den Text und bewahre ihn auf (z. B. als Notiz). Zum Wiederherstellen einfügen und „Laden“ drücken.</p>
+   <textarea id="exp">${esc(JSON.stringify(S))}</textarea>
+   <div class="row"><button id="cpy">Kopieren</button><button id="imp">Laden</button><span class="meta" id="msg"></span></div>
+  </details>
+  <p class="note">Medikamente: ${esc(MED_QUELLE)}. Verbindlich ist immer die aktuell gültige SAA/BPR deines ÄLRD. Feuerwehr-Karten sind nach den Kapiteln des Lehrbuchs geordnet und in eigenen Worten nach FwDV, DIN, BHKG und MBO formuliert.</p>
+ </div>`;
+}
+function bindHome(){
+ $("#start").onclick=()=>go("learn");
+ $("#npd").onchange=e=>{S.newPerDay=+e.target.value;save();render()};
+ $("#cpy").onclick=async()=>{try{await navigator.clipboard.writeText($("#exp").value);$("#msg").textContent="Kopiert."}catch(e){$("#exp").select();$("#msg").textContent="Bitte manuell kopieren."}};
+ $("#imp").onclick=()=>{try{const o=JSON.parse($("#exp").value);if(!o.cards)throw 0;S=Object.assign({cards:{},checked:{},newPerDay:20,log:{}},o);save();$("#msg").textContent="Geladen.";header()}catch(e){$("#msg").textContent="Text ist ungültig."}};
+}
+
+function buildQueue(free){
+ const cs=CARDS.filter(inDeck);
+ const due=cs.filter(c=>isDue(c.id)).sort((a,b)=>st(a.id).due-st(b.id).due);
+ let n=Math.max(0,S.newPerDay-newToday());
+ // neue Karten abwechselnd aus allen Bereichen / Medikamenten (feste Reihenfolge)
+ const rr=(list,key)=>{const grp={};list.forEach(c=>(grp[key(c)]??=[]).push(c));
+  const gs=Object.keys(grp).sort((a,b)=>hash(a+"m")<hash(b+"m")?-1:1).map(k=>grp[k]);
+  const o=[];for(let i=0;gs.some(g=>g.length);i++){const g=gs[i%gs.length];if(g.length)o.push(g.shift())}return o};
+ const nw=cs.filter(c=>isNew(c.id));
+ const pools=[rr(nw.filter(c=>c.deck==="fw"),c=>c.b),rr(nw.filter(c=>c.deck==="med"),c=>c.med),rr(nw.filter(c=>c.deck==="rd"),c=>c.id)];
+ const pattern=[0,1,0,1,2];const fresh=[];
+ for(let i=0;fresh.length<n&&pools.some(p=>p.length);i++){const p=pools[pattern[i%5]];if(p.length)fresh.push(p.shift())}
+ queue=[...due,...fresh].map(c=>c.id);
+ if(!queue.length&&free)queue=cs.map(c=>c.id).sort(()=>Math.random()-.5).slice(0,20);
+ cur=queue.shift()||null;shown=false;
+}
+function learn(){
+ const chips=`<div class="chips" role="group" aria-label="Kartenstapel">${DECKS.map(d=>`<button class="chip" data-d="${d.id}" aria-pressed="${d.id===deck}">${esc(d.t)}</button>`).join("")}</div>`;
+ if(!cur)return chips+`<div class="done"><h2 style="font-size:32px">Für heute geschafft</h2><p class="meta">In diesem Stapel ist gerade nichts fällig.</p><button class="primary" id="free">Trotzdem 20 Karten üben</button></div>`;
+ const c=byId[cur];
+ const ans=c.html||esc(c.a);
+ const left=queue.length+1;
+ return chips+`<div style="height:12px"></div>
+ <article class="flash"><div class="top" style="background:${c.color};color:${/^#(f2a900|b5c935)$/.test(c.color)?"#1a1a1c":"#fff"}"><span>${esc(c.label)}</span><span>${left} offen</span></div>
+  <div class="q">${esc(c.q)}</div>
+  ${shown?`<div class="a">${ans}</div>${c.med?`<div style="padding:0 18px 14px"><button id="open">Steckbrief ${esc(MEDS.find(m=>m.id===c.med).n)}</button></div>`:""}`:""}
+  <div class="spacer"></div></article>
+ ${shown?`<div class="grades">${[["Nochmal",1,"g1"],["Schwer",2,""],["Gut",3,""],["Leicht",4,"g4"]].map(([t,g,k])=>`<button class="${k}" data-g="${g}">${t}<small>${fmt(schedule(cur,g,1))}</small></button>`).join("")}</div>`
+ :`<button class="show" id="show">Antwort zeigen</button>`}`;
+}
+function bindLearn(){
+ document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{deck=b.dataset.d;buildQueue();render()});
+ $("#free")&&($("#free").onclick=()=>{buildQueue(true);render()});
+ $("#show")&&($("#show").onclick=()=>{shown=true;render()});
+ $("#open")&&($("#open").onclick=()=>{medId=byId[cur].med;go("med")});
+ document.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{
+  const g=+b.dataset.g;schedule(cur,g);if(g===1)queue.splice(Math.min(3,queue.length),0,cur);
+  cur=queue.shift()||null;shown=false;render();
+ });
+}
+
+let medId=null,mq="";
+function meds(){
+ const list=MEDS.filter(m=>(m.n+" "+m.g+" "+m.i.join(" ")).toLowerCase().includes(mq.toLowerCase()));
+ return `<h2 style="font-size:30px;margin-bottom:10px">Medikamente nach SAA</h2>
+ <input type="search" id="mq" placeholder="Wirkstoff oder Indikation suchen" value="${esc(mq)}" aria-label="Medikament suchen">
+ <div class="list" style="margin-top:12px">${list.map(m=>`<button data-m="${m.id}"><span><b>${esc(m.n)}</b><br><span class="meta">${esc(m.g)}</span></span>${S.checked[m.id]?'<span class="ok">✓ geprüft</span>':""}</button>`).join("")||'<p class="meta">Nichts gefunden.</p>'}</div>
+ <p class="note">${MEDS.length} Medikamente · ${esc(MED_QUELLE)}</p>`;
+}
+function bindMeds(){
+ const i=$("#mq");i.oninput=e=>{mq=e.target.value;const p=i.selectionStart;render();const n=$("#mq");n.focus();n.setSelectionRange(p,p)};
+ document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{medId=b.dataset.m;go("med")});
+}
+function med(){
+ const m=MEDS.find(x=>x.id===medId);if(!m)return meds();
+ const sec=(t,a,k="")=>a&&a.length?`<section class="${k}"><h3>${t}</h3>${li(a)}</section>`:"";
+ return `<div class="med"><button id="back">← Alle Medikamente</button>
+ <h2 style="margin-top:14px">${esc(m.n)}</h2><div class="meta">${esc(m.g)}</div>
+ ${sec("Indikationen",m.i)}${sec("Dosierung / Durchführung",m.d,"dos")}${sec("Keine Anwendung, wenn",m.k,"ki")}${sec("Altersbegrenzung",m.a)}
+ ${sec("Nutzen-Risiko-Abwägung, wenn",m.r)}${sec("Unerwünschte Wirkungen / Risiken",m.u)}${sec("Besonderheiten",m.b)}
+ <label class="check"><input type="checkbox" id="chk" ${S.checked[m.id]?"checked":""}> Mit gültiger SAA meines Rettungsdienstes abgeglichen</label>
+ <p class="note">Quelle: ${esc(MED_QUELLE)}. Druckfehler sind nie ganz auszuschließen – vor Einsatz am Patienten gilt die Original-SAA.</p></div>`;
+}
+function bindMed(){
+ $("#back").onclick=()=>go("meds");
+ $("#chk").onchange=e=>{S.checked[medId]=e.target.checked;save()};
+}
+
+let sq="";
+function search(){
+ const t=sq.trim().toLowerCase();
+ const res=t.length<2?[]:CARDS.filter(c=>(c.q+" "+(c.a||c.html.replace(/<[^>]+>/g," "))+" "+c.label).toLowerCase().includes(t)).slice(0,60);
+ return `<h2 style="font-size:30px;margin-bottom:10px">Alle Karten durchsuchen</h2>
+ <input type="search" id="sq" placeholder="z. B. Atemschutz, Hochhaus, Naloxon" value="${esc(sq)}" aria-label="Karten durchsuchen">
+ <div style="margin-top:12px">${t.length<2?`<p class="meta">${CARDS.length} Karten insgesamt. Mindestens zwei Buchstaben eingeben.</p>`:res.map(c=>`<div class="res"><div class="meta" style="color:${c.color};font-weight:600">${esc(c.label)}</div><b>${esc(c.q)}</b><div class="a">${c.html?c.html:esc(c.a)}</div></div>`).join("")||'<p class="meta">Nichts gefunden.</p>'}</div>`;
+}
+function bindSearch(){const i=$("#sq");i.oninput=e=>{sq=e.target.value;const p=i.selectionStart;render();const n=$("#sq");n.focus();n.setSelectionRange(p,p)}}
+
+function render(){
+ const V={home:[home,bindHome],learn:[learn,bindLearn],meds:[meds,bindMeds],med:[med,bindMed],search:[search,bindSearch]}[view];
+ $("#view").innerHTML=V[0]();V[1]();header();
+}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{if(b.dataset.v==="learn"&&view!=="learn")buildQueue();go(b.dataset.v==="meds"?"meds":b.dataset.v)});
+buildQueue();render();
+if("serviceWorker" in navigator){try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}}
+}
+</script>
+</body>
+</html>
