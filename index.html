@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wachwissen</title>
-<meta name="claude:search" content="Karteikarten-App zum Lernen für Feuerwehr und Rettungsdienst mit Wiederholung in Abständen. Man lernt Karten zu Brandschutz-Kapiteln und Notfallmedikamenten, schlägt Dosierungen und Kontraindikationen nach und sieht seinen Lernfortschritt. Rotes Kopfband, weiße Karten, für das Handy gebaut.">
+<meta name="claude:search" content="Karteikarten-App zum Lernen für Feuerwehr und Rettungsdienst mit Wiederholung in Abständen. Man lernt Brandschutz-Kapitel, Notfallmedikamente und Behandlungspfade, deren Schritte man einzeln freischaltet, und schlägt Dosierungen und Kontraindikationen nach. Rotes Kopfband, weiße Karten, nummerierte Schrittfolgen, für das Handy gebaut.">
 <meta name="theme-color" content="#b0121b">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -25,8 +25,8 @@ header .in{max-width:720px;margin:auto;display:flex;align-items:end;justify-cont
 header h1{font-size:34px;letter-spacing:.5px}
 header p{margin:4px 0 0;opacity:.85;font-size:14px}
 main{max-width:720px;margin:auto;padding:16px}
-nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:5}
-nav button{border:0;border-radius:0;background:none;font:600 13px Barlow,sans-serif;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;min-height:60px}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{border:0;border-radius:0;background:none;font:600 12px Barlow,sans-serif;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;min-height:60px}
 nav button svg{width:24px;height:24px}
 nav button[aria-current=page]{color:var(--red2)}
 .hero{background:var(--card);border-radius:18px;padding:20px;border:1px solid var(--line);display:grid;gap:14px}
@@ -72,6 +72,26 @@ input[type=search]{width:100%;font-size:16px;padding:12px 14px;border-radius:12p
 .res .a{white-space:pre-line;color:var(--mute);font-size:15px;margin-top:4px}
 textarea{width:100%;min-height:120px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:10px;font-size:14px}
 .done{text-align:center;padding:40px 16px}
+.steps{list-style:none;padding:0;margin:10px 0;counter-reset:s}
+.steps li{position:relative;padding:10px 12px 10px 48px;margin:0 0 10px;background:var(--card);border:1px solid var(--line);border-radius:12px;font-size:16px;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:10px;top:9px;width:28px;height:28px;border-radius:50%;background:var(--pc,#b0121b);color:#fff;display:grid;place-items:center;font:700 16px "Barlow Condensed",sans-serif}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:23px;top:40px;bottom:-11px;width:2px;background:var(--pc,#b0121b);opacity:.35}
+.steps li.nx{border-style:dashed;color:var(--mute);font-style:italic}
+.steps li.nx::before{content:"?";background:var(--line);color:var(--ink)}
+@media(prefers-reduced-motion:no-preference){.steps li:nth-last-child(2){animation:in .25s ease-out}}
+.flash .steps li{background:var(--bg)}
+.ctx{margin:0 18px;color:var(--mute);font-size:14px}
+.merke{margin:12px 14px 0;padding:10px 14px;border-radius:12px;background:light-dark(#fff6d6,#2c2614);border:1px solid light-dark(#f0d77a,#5a4b1d);font-size:15px}
+.merke ul{margin:4px 0 0;padding-left:20px}
+.mchips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 14px 4px}
+.pf .mchips,.med .mchips{margin:8px 0 0}
+.pfhead{color:#fff;border-radius:16px;padding:16px;margin:14px 0 10px}
+.pfhead h2{font-size:32px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-top:8px}
+.box h3{font-size:19px}.box ul{margin:4px 0 0;padding-left:20px}
+.box.ki h3{color:var(--red2)}
+.cath{font-size:22px;margin:18px 0 8px}
+.pf .merke{margin:14px 0 0}
 @media(prefers-reduced-motion:no-preference){.flash{animation:in .18s ease-out}@keyframes in{from{transform:translateY(6px);opacity:.6}}}
 </style>
 </head>
@@ -81,11 +101,13 @@ textarea{width:100%;min-height:120px;border-radius:12px;border:1px solid var(--l
 <nav aria-label="Hauptnavigation">
  <button data-v="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Start</button>
  <button data-v="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="15" height="13" rx="2"/><path d="M7 2h13a1 1 0 0 1 1 1v12"/></svg>Lernen</button>
+ <button data-v="pfade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="12" r="2.5"/><circle cx="6" cy="19" r="2.5"/><path d="M8.5 5H14a4 4 0 0 1 4 4v.5M15.5 12H10a4 4 0 0 0-4 4v.5"/></svg>Pfade</button>
  <button data-v="meds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="3"/><path d="M7 12h10M12 6v3"/></svg>Medikamente</button>
  <button data-v="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Suche</button>
 </nav>
 <script src="meds.js"></script>
 <script src="cards.js"></script>
+<script src="bpr1.js"></script><script src="bpr2.js"></script><script src="bpr3.js"></script><script src="bpr4.js"></script><script src="bpr5.js"></script><script src="bpr6.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -108,7 +130,21 @@ MEDS.forEach(m=>{
  if(m.a.length&&!/^(Keine|entfällt)$/.test(m.a[0])) CARDS.push({id:`med-${m.id}-a`,deck:"med",b:"MED",med:m.id,label:L,color:"#7a0c12",q:`${m.n}: Altersbegrenzung?`,html:li(m.a)});
  CARDS.push({id:`med-${m.id}-g`,deck:"med",b:"MED",med:m.id,label:L,color:"#7a0c12",q:`Zu welcher Gruppe gehört ${m.n} und welche UAW sind wichtig?`,html:`<p><b>${esc(m.g)}</b></p>`+li(m.u)});
 });
+// Behandlungspfade und Maßnahmen (SAA und BPR 2025)
+const CATS=[{id:"Grundlagen",c:"#4a5a6a"},{id:"Reanimation",c:"#b0121b"},{id:"Leitsymptome",c:"#c2410c"},{id:"Krankheitsbilder",c:"#8f1d4a"},{id:"Maßnahmen",c:"#1f6f8b"}];
+const CATC=Object.fromEntries(CATS.map(c=>[c.id,c.c]));
+const isM=b=>b.cat==="Maßnahmen";
+BPR.forEach(b=>{
+ const base={deck:isM(b)?"mass":"bpr",b:"P:"+b.cat,pfad:b.id,color:CATC[b.cat],label:(isM(b)?"SAA Maßnahme · ":"BPR · "+b.cat+" · ")+b.t};
+ CARDS.push({...base,id:`bpr-${b.id}-s`,q:isM(b)?`Wie führst du „${b.t}“ durch?`:`Wie gehst du vor: ${b.t}?`,ctx:isM(b)?"":b.h.join(" · "),steps:b.s});
+ if(isM(b)){CARDS.push({...base,id:`bpr-${b.id}-h`,q:`${b.t}: Indikationen?`,html:li(b.h)});
+  if(b.k)CARDS.push({...base,id:`bpr-${b.id}-k`,q:`${b.t}: Kontraindikationen?`,html:li(b.k)});}
+ else if(b.cat!=="Grundlagen")CARDS.push({...base,id:`bpr-${b.id}-h`,q:`Woran erkennst du: ${b.t}?`,html:li(b.h)});
+ if(b.f)CARDS.push({...base,id:`bpr-${b.id}-f`,q:`${b.t} – was musst du dir merken?`,html:li(b.f)});
+});
 const byId=Object.fromEntries(CARDS.map(c=>[c.id,c]));
+const PF=Object.fromEntries(BPR.map(b=>[b.id,b]));
+const plain=c=>c.steps?c.steps.join(" "):c.a||c.html.replace(/<[^>]+>/g," ");
 
 // ---------- Speicher ----------
 const KEY="wachwissen.v1";
@@ -136,7 +172,7 @@ function schedule(id,g,peek){
 const fmt=d=>d===0?"10 min":d===1?"1 Tag":d<30?d+" Tage":d<365?Math.round(d/30)+" Mon.":Math.round(d/365*10)/10+" J.";
 
 // ---------- Filter ----------
-const DECKS=[{id:"all",t:"Alles"},{id:"fw",t:"Feuerwehr"},{id:"med",t:"Medikamente"},{id:"rd",t:"Rettungsdienst"},...BEREICHE.map(b=>({id:"B:"+b.id,t:b.id+" · "+b.t}))];
+const DECKS=[{id:"all",t:"Alles"},{id:"bpr",t:"Behandlungspfade"},{id:"med",t:"Medikamente"},{id:"mass",t:"Maßnahmen (SAA)"},{id:"fw",t:"Feuerwehr"},{id:"rd",t:"Rettungsdienst"},...CATS.filter(c=>c.id!=="Maßnahmen").map(c=>({id:"B:P:"+c.id,t:"BPR · "+c.id})),...BEREICHE.map(b=>({id:"B:"+b.id,t:b.id+" · "+b.t}))];
 let deck="all";
 const inDeck=c=>deck==="all"||c.deck===deck||deck==="B:"+c.b;
 
@@ -154,7 +190,7 @@ function header(){const s=stats();$("#hstat").innerHTML=`${s.sure}/${CARDS.lengt
 function home(){
  const s=stats();
  const avail=Math.min(s.newLeft,CARDS.filter(c=>isNew(c.id)).length);
- const groups=[...BEREICHE.map(b=>({k:b.id,t:b.t,c:b.c,f:x=>x.b===b.id})),{k:"Rx",t:"Medikamente (SAA)",c:"#7a0c12",f:x=>x.deck==="med"},{k:"RD",t:"Rettungsdienst allgemein",c:"#b0121b",f:x=>x.deck==="rd"}];
+ const groups=[...BEREICHE.map(b=>({k:b.id,t:b.t,c:b.c,f:x=>x.b===b.id})),{k:"Rx",t:"Medikamente (SAA)",c:"#7a0c12",f:x=>x.deck==="med"},...CATS.map(c=>({k:c.id==="Maßnahmen"?"M":"P",t:(c.id==="Maßnahmen"?"SAA ":"BPR · ")+c.id,c:c.c,f:x=>x.b==="P:"+c.id})),{k:"RD",t:"Rettungsdienst allgemein",c:"#b0121b",f:x=>x.deck==="rd"}];
  return `<div class="hero">
   <div class="row" style="justify-content:space-between;align-items:end">
    <div><div class="meta">Heute fällig</div><div class="big">${s.due}</div></div>
@@ -193,36 +229,99 @@ function buildQueue(free){
   const gs=Object.keys(grp).sort((a,b)=>hash(a+"m")<hash(b+"m")?-1:1).map(k=>grp[k]);
   const o=[];for(let i=0;gs.some(g=>g.length);i++){const g=gs[i%gs.length];if(g.length)o.push(g.shift())}return o};
  const nw=cs.filter(c=>isNew(c.id));
- const pools=[rr(nw.filter(c=>c.deck==="fw"),c=>c.b),rr(nw.filter(c=>c.deck==="med"),c=>c.med),rr(nw.filter(c=>c.deck==="rd"),c=>c.id)];
- const pattern=[0,1,0,1,2];const fresh=[];
- for(let i=0;fresh.length<n&&pools.some(p=>p.length);i++){const p=pools[pattern[i%5]];if(p.length)fresh.push(p.shift())}
+ const pools=[rr(nw.filter(c=>c.deck==="fw"),c=>c.b),rr(nw.filter(c=>c.deck==="med"),c=>c.med),rr(nw.filter(c=>c.deck==="rd"),c=>c.id),rr(nw.filter(c=>c.deck==="bpr"||c.deck==="mass"),c=>c.pfad)];
+ const pattern=[3,1,0,3,1,0,2];const fresh=[];
+ for(let i=0;fresh.length<n&&pools.some(p=>p.length);i++){const p=pools[pattern[i%7]];if(p.length)fresh.push(p.shift())}
  queue=[...due,...fresh].map(c=>c.id);
  if(!queue.length&&free)queue=cs.map(c=>c.id).sort(()=>Math.random()-.5).slice(0,20);
- cur=queue.shift()||null;shown=false;
+ cur=queue.shift()||null;shown=false;stepN=0;
 }
+let stepN=0;
+const GR=[["Nochmal",1,"g1"],["Schwer",2,""],["Gut",3,""],["Leicht",4,"g4"]];
+const grades=id=>`<div class="grades">${GR.map(([t,g,k])=>`<button class="${k}" data-g="${g}">${t}<small>${fmt(schedule(id,g,1))}</small></button>`).join("")}</div>`;
+// Schritte eines Pfades, die bis n freigeschaltet sind; danach ein Fragezeichen-Platzhalter
+const stepList=(s,n,col)=>`<ol class="steps" style="--pc:${col}">${s.slice(0,n).map(x=>`<li>${esc(x)}</li>`).join("")}${n<s.length?`<li class="nx">Was kommt als Nächstes?</li>`:""}</ol>`;
+const medChips=ids=>ids&&ids.length?`<div class="mchips">${ids.map(i=>{const m=MEDS.find(x=>x.id===i);return m?`<button class="chip" data-med="${i}">${esc(m.n)}</button>`:""}).join("")}</div>`:"";
 function learn(){
  const chips=`<div class="chips" role="group" aria-label="Kartenstapel">${DECKS.map(d=>`<button class="chip" data-d="${d.id}" aria-pressed="${d.id===deck}">${esc(d.t)}</button>`).join("")}</div>`;
  if(!cur)return chips+`<div class="done"><h2 style="font-size:32px">Für heute geschafft</h2><p class="meta">In diesem Stapel ist gerade nichts fällig.</p><button class="primary" id="free">Trotzdem 20 Karten üben</button></div>`;
  const c=byId[cur];
- const ans=c.html||esc(c.a);
  const left=queue.length+1;
+ const top=`<div class="top" style="background:${c.color};color:${/^#(f2a900|b5c935)$/.test(c.color)?"#1a1a1c":"#fff"}"><span>${esc(c.label)}</span><span>${left} offen</span></div>`;
+ if(c.steps){
+  const p=PF[c.pfad],done=stepN>=c.steps.length;
+  return chips+`<div style="height:12px"></div>
+  <article class="flash">${top}<div class="q">${esc(c.q)}</div>${c.ctx?`<p class="ctx">${esc(c.ctx)}</p>`:""}
+   <div style="padding:0 14px">${stepList(c.steps,stepN,c.color)}</div>
+   ${done?`${p.f?`<div class="merke"><b>Merke</b>${li(p.f)}</div>`:""}${medChips(p.m)}`:""}
+   <div class="spacer"></div></article>
+  ${done?grades(cur):`<div class="row" style="margin-top:12px"><button class="show" id="next" style="flex:1;margin:0">${stepN?"Nächster Schritt":"Ersten Schritt zeigen"} <span style="opacity:.7">${stepN+1}/${c.steps.length}</span></button><button id="all" style="min-height:54px">Alle</button></div>`}`;
+ }
+ const ans=c.html||esc(c.a);
  return chips+`<div style="height:12px"></div>
- <article class="flash"><div class="top" style="background:${c.color};color:${/^#(f2a900|b5c935)$/.test(c.color)?"#1a1a1c":"#fff"}"><span>${esc(c.label)}</span><span>${left} offen</span></div>
+ <article class="flash">${top}
   <div class="q">${esc(c.q)}</div>
-  ${shown?`<div class="a">${ans}</div>${c.med?`<div style="padding:0 18px 14px"><button id="open">Steckbrief ${esc(MEDS.find(m=>m.id===c.med).n)}</button></div>`:""}`:""}
+  ${shown?`<div class="a">${ans}</div>${c.med?`<div style="padding:0 18px 14px"><button id="open">Steckbrief ${esc(MEDS.find(m=>m.id===c.med).n)}</button></div>`:""}${c.pfad?`<div style="padding:0 18px 14px"><button data-pf="${c.pfad}">Ganzen Pfad ansehen</button></div>`:""}`:""}
   <div class="spacer"></div></article>
- ${shown?`<div class="grades">${[["Nochmal",1,"g1"],["Schwer",2,""],["Gut",3,""],["Leicht",4,"g4"]].map(([t,g,k])=>`<button class="${k}" data-g="${g}">${t}<small>${fmt(schedule(cur,g,1))}</small></button>`).join("")}</div>`
- :`<button class="show" id="show">Antwort zeigen</button>`}`;
+ ${shown?grades(cur):`<button class="show" id="show">Antwort zeigen</button>`}`;
+}
+function bindCommon(){
+ document.querySelectorAll("[data-med]").forEach(b=>b.onclick=()=>{medId=b.dataset.med;go("med")});
+ document.querySelectorAll("[data-pf]").forEach(b=>b.onclick=()=>{pfId=b.dataset.pf;pStep=0;go("pfad")});
 }
 function bindLearn(){
- document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{deck=b.dataset.d;buildQueue();render()});
+ document.querySelectorAll(".chip[data-d]").forEach(b=>b.onclick=()=>{deck=b.dataset.d;buildQueue();render()});
  $("#free")&&($("#free").onclick=()=>{buildQueue(true);render()});
  $("#show")&&($("#show").onclick=()=>{shown=true;render()});
+ $("#next")&&($("#next").onclick=()=>{stepN++;render();$(".steps li:last-child")?.scrollIntoView({block:"nearest"})});
+ $("#all")&&($("#all").onclick=()=>{stepN=byId[cur].steps.length;render()});
  $("#open")&&($("#open").onclick=()=>{medId=byId[cur].med;go("med")});
+ bindCommon();
  document.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{
   const g=+b.dataset.g;schedule(cur,g);if(g===1)queue.splice(Math.min(3,queue.length),0,cur);
-  cur=queue.shift()||null;shown=false;render();
+  cur=queue.shift()||null;shown=false;stepN=0;render();scrollTo(0,0);
  });
+}
+
+// ---------- Behandlungspfade: Liste und Schritt-für-Schritt ----------
+let pfId=null,pStep=0,pcat="alle",pq="";
+function pfade(){
+ const t=pq.trim().toLowerCase();
+ const list=BPR.filter(b=>(pcat==="alle"||b.cat===pcat)&&(!t||(b.t+" "+b.h.join(" ")+" "+b.s.join(" ")).toLowerCase().includes(t)));
+ const badge=b=>{const s=st(`bpr-${b.id}-s`);return !s?"":s.ivl>=7?'<span class="ok">✓ sitzt</span>':'<span class="meta">geübt</span>'};
+ return `<h2 style="font-size:30px;margin-bottom:6px">Behandlungspfade</h2>
+ <p class="meta" style="margin:0 0 10px">Pfad öffnen und Schritt für Schritt freischalten – erst selbst überlegen, dann aufdecken.</p>
+ <input type="search" id="pq" placeholder="z. B. Brustschmerz, Krampf, Tourniquet" value="${esc(pq)}" aria-label="Pfade durchsuchen">
+ <div class="chips" style="margin-top:10px">${[{id:"alle"},...CATS].map(c=>`<button class="chip" data-c="${c.id}" aria-pressed="${pcat===c.id}">${c.id==="alle"?"Alle":c.id}</button>`).join("")}</div>
+ ${CATS.filter(c=>list.some(b=>b.cat===c.id)).map(c=>`<h3 class="cath" style="color:${c.c}">${c.id==="Maßnahmen"?"Maßnahmen (SAA)":c.id}</h3><div class="list">${list.filter(b=>b.cat===c.id).map(b=>`<button data-pf="${b.id}" style="border-left:5px solid ${c.c}"><span><b>${esc(b.t)}</b><br><span class="meta">${b.s.length} Schritte</span></span>${badge(b)}</button>`).join("")}</div>`).join("")||'<p class="meta">Nichts gefunden.</p>'}
+ <p class="note">${esc(BPR_QUELLE)}. Zum Lernen zusammengefasst – verbindlich bleibt das Original.</p>`;
+}
+function bindPfade(){
+ const i=$("#pq");i.oninput=e=>{pq=e.target.value;const p=i.selectionStart;render();const n=$("#pq");n.focus();n.setSelectionRange(p,p)};
+ document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{pcat=b.dataset.c;render()});
+ bindCommon();
+}
+function pfad(){
+ const b=PF[pfId];if(!b)return pfade();
+ const col=CATC[b.cat],done=pStep>=b.s.length,id=`bpr-${b.id}-s`;
+ return `<div class="pf"><button id="pback">← Alle Pfade</button>
+ <div class="pfhead" style="background:${col}"><div class="meta" style="color:#fff;opacity:.85">${isM(b)?"SAA Maßnahme":"BPR · "+esc(b.cat)}</div><h2>${esc(b.t)}</h2></div>
+ <section class="box"><h3>${isM(b)?"Indikation":"Erkennen / Lage"}</h3>${li(b.h)}</section>
+ ${b.k?`<section class="box ki"><h3>Kontraindikationen</h3>${li(b.k)}</section>`:""}
+ <h3 style="font-size:22px;margin:18px 0 4px">${isM(b)?"Durchführung":"Vorgehen"} <span class="meta" style="font:500 15px Barlow">${Math.min(pStep,b.s.length)} von ${b.s.length}</span></h3>
+ ${stepList(b.s,pStep,col)}
+ ${done?`${b.f?`<div class="merke"><b>Merke</b>${li(b.f)}</div>`:""}${b.m?`<h3 style="font-size:19px;margin:14px 0 6px">Medikamente in diesem Pfad</h3>${medChips(b.m)}`:""}
+  <h3 style="font-size:19px;margin:18px 0 0">Wie gut konntest du den Pfad?</h3>${grades(id)}<div class="row" style="margin-top:10px"><button id="again">Nochmal von vorn</button></div>`
+ :`<div class="row" style="margin-top:6px"><button class="show" id="pnext" style="flex:1;margin:0">${pStep?"Nächster Schritt":"Ersten Schritt zeigen"}</button><button id="pall" style="min-height:54px">Alle</button></div>`}
+ <p class="note">${esc(BPR_QUELLE)}</p></div>`;
+}
+function bindPfad(){
+ $("#pback").onclick=()=>go("pfade");
+ $("#pnext")&&($("#pnext").onclick=()=>{pStep++;render();$(".steps li:last-child")?.scrollIntoView({block:"nearest",behavior:"smooth"})});
+ $("#pall")&&($("#pall").onclick=()=>{pStep=PF[pfId].s.length;render()});
+ $("#again")&&($("#again").onclick=()=>{pStep=0;render();scrollTo(0,0)});
+ bindCommon();
+ document.querySelectorAll("[data-g]").forEach(x=>x.onclick=()=>{schedule(`bpr-${pfId}-s`,+x.dataset.g);go("pfade")});
 }
 
 let medId=null,mq="";
@@ -242,31 +341,37 @@ function med(){
  const sec=(t,a,k="")=>a&&a.length?`<section class="${k}"><h3>${t}</h3>${li(a)}</section>`:"";
  return `<div class="med"><button id="back">← Alle Medikamente</button>
  <h2 style="margin-top:14px">${esc(m.n)}</h2><div class="meta">${esc(m.g)}</div>
+ ${MED_KONZ[m.id]?`<div class="meta" style="margin-top:4px">Konzentration: ${esc(MED_KONZ[m.id])}</div>`:""}
+ ${MED_NUR_KOMPENDIUM[m.id]?`<p class="merke" style="margin:10px 0 0">Steht im Kompendium/Begleitheft, aber nicht in der SAA und BPR 2025 – lokale Freigabe prüfen.</p>`:""}
  ${sec("Indikationen",m.i)}${sec("Dosierung / Durchführung",m.d,"dos")}${sec("Keine Anwendung, wenn",m.k,"ki")}${sec("Altersbegrenzung",m.a)}
  ${sec("Nutzen-Risiko-Abwägung, wenn",m.r)}${sec("Unerwünschte Wirkungen / Risiken",m.u)}${sec("Besonderheiten",m.b)}
+ ${(()=>{const ps=BPR.filter(b=>(b.m||[]).includes(m.id));return ps.length?`<section><h3>Kommt vor in</h3><div class="mchips">${ps.map(b=>`<button class="chip" data-pf="${b.id}">${esc(b.t)}</button>`).join("")}</div></section>`:""})()}
  <label class="check"><input type="checkbox" id="chk" ${S.checked[m.id]?"checked":""}> Mit gültiger SAA meines Rettungsdienstes abgeglichen</label>
  <p class="note">Quelle: ${esc(MED_QUELLE)}. Druckfehler sind nie ganz auszuschließen – vor Einsatz am Patienten gilt die Original-SAA.</p></div>`;
 }
 function bindMed(){
  $("#back").onclick=()=>go("meds");
  $("#chk").onchange=e=>{S.checked[medId]=e.target.checked;save()};
+ bindCommon();
 }
 
 let sq="";
 function search(){
  const t=sq.trim().toLowerCase();
- const res=t.length<2?[]:CARDS.filter(c=>(c.q+" "+(c.a||c.html.replace(/<[^>]+>/g," "))+" "+c.label).toLowerCase().includes(t)).slice(0,60);
+ const res=t.length<2?[]:CARDS.filter(c=>(c.q+" "+plain(c)+" "+c.label).toLowerCase().includes(t)).slice(0,60);
  return `<h2 style="font-size:30px;margin-bottom:10px">Alle Karten durchsuchen</h2>
  <input type="search" id="sq" placeholder="z. B. Atemschutz, Hochhaus, Naloxon" value="${esc(sq)}" aria-label="Karten durchsuchen">
- <div style="margin-top:12px">${t.length<2?`<p class="meta">${CARDS.length} Karten insgesamt. Mindestens zwei Buchstaben eingeben.</p>`:res.map(c=>`<div class="res"><div class="meta" style="color:${c.color};font-weight:600">${esc(c.label)}</div><b>${esc(c.q)}</b><div class="a">${c.html?c.html:esc(c.a)}</div></div>`).join("")||'<p class="meta">Nichts gefunden.</p>'}</div>`;
+ <div style="margin-top:12px">${t.length<2?`<p class="meta">${CARDS.length} Karten insgesamt. Mindestens zwei Buchstaben eingeben.</p>`:res.map(c=>`<div class="res"><div class="meta" style="color:${c.color};font-weight:600">${esc(c.label)}</div><b>${esc(c.q)}</b><div class="a">${c.steps?`<ol>${c.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:c.html?c.html:esc(c.a)}</div>${c.pfad?`<button data-pf="${c.pfad}" style="margin-top:8px">Pfad öffnen</button>`:""}</div>`).join("")||'<p class="meta">Nichts gefunden.</p>'}</div>`;
 }
-function bindSearch(){const i=$("#sq");i.oninput=e=>{sq=e.target.value;const p=i.selectionStart;render();const n=$("#sq");n.focus();n.setSelectionRange(p,p)}}
+function bindSearch(){const i=$("#sq");i.oninput=e=>{sq=e.target.value;const p=i.selectionStart;render();const n=$("#sq");n.focus();n.setSelectionRange(p,p)};bindCommon()}
 
 function render(){
- const V={home:[home,bindHome],learn:[learn,bindLearn],meds:[meds,bindMeds],med:[med,bindMed],search:[search,bindSearch]}[view];
+ const V={home:[home,bindHome],learn:[learn,bindLearn],pfade:[pfade,bindPfade],pfad:[pfad,bindPfad],meds:[meds,bindMeds],med:[med,bindMed],search:[search,bindSearch]}[view];
  $("#view").innerHTML=V[0]();V[1]();header();
+ const tab={pfad:"pfade",med:"meds"}[view]||view;
+ document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-current",b.dataset.v===tab?"page":"false"));
 }
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{if(b.dataset.v==="learn"&&view!=="learn")buildQueue();go(b.dataset.v==="meds"?"meds":b.dataset.v)});
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{if(b.dataset.v==="learn"&&view!=="learn")buildQueue();go(b.dataset.v)});
 buildQueue();render();
 if("serviceWorker" in navigator){try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}}
 }

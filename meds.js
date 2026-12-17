@@ -162,7 +162,7 @@ window.MEDS = [
  r:["Bei Analgosedierung: Somnolenz, chronische respiratorische Insuffizienz, schwere Leber-/Nierenfunktionsstörung, Herzinsuffizienz ab NYHA III, Alkohol/zentral dämpfende Substanzen"],
  u:["Allergie","Müdigkeit, Amnesie","Atemdepression","Blutdruckabfall","Paradoxe Reaktionen (Erregung)"],
  b:["Unterschiedliche Konzentrationen verfügbar"],
- d:["Krampf Erw.: i.v. 0,1 mg/kgKG · bukkal 10 mg (2 ml) · nasal 10 mg (1 ml = 5 mg je Nasenloch); einmalige Repetition, max. 20 mg","Krampf Kinder bukkal: < 3 Mon. keine · 3–11 Mon. 2,5 mg · 1–4 J. 5 mg · 5–9 J. 7,5 mg · 10–17 J. 10 mg; einmalige Repetition erst > 5 J.","Krampf Kinder nasal: 3 Mon.–10 kg 2,5 mg · 10–20 kg 5 mg · > 20 kg 10 mg; Repetition erst > 10 kgKG","Analgosedierung: Kinder > 10 kg 1 mg langsam i.v. · Erw. > 60 J. und/oder < 50 kg oder chronisch krank 1 mg · Erw. > 50 kg 2 mg langsam i.v."]},
+ d:["Antikonvulsiv: adäquat hoch dosieren, nicht titrieren","Krampf Erw.: i.v. 0,1 mg/kgKG · i.m. oder nasal 10 mg (1 ml = 5 mg je Nasenloch) · bukkal 10 mg (2 ml); einmalige Repetition, max. 20 mg","Krampf Kinder bukkal: 3–11 Mon. 2,5 mg (0,5 ml), keine Repetition · 1–4 J. 5 mg (1 ml), keine Repetition · 5–9 J. 7,5 mg (1,5 ml), einmalige Repetition · ab 10 J. 10 mg (2 ml), einmalige Repetition","Krampf Kinder nasal (MAD): ab 3. Lebensmonat bis 10 kg 2,5 mg · 10–20 kg 5 mg · > 20 kg 10 mg; Repetition erst > 10 kgKG","Krampf Kinder i.v.: 0,1 mg/kgKG, max. 1× Repetition","Analgosedierung: Kinder > 10 kg 1 mg langsam i.v. · Erw. > 60 J. und/oder < 50 kg oder chronisch krank 1 mg · Erw. > 50 kg 2 mg langsam i.v."]},
 {id:"morphin",n:"Morphin",g:"Opiat, µ-Agonist, BtM",
  i:["Starke und stärkste Schmerzen NRS ≥ 6"],
  k:["Überempfindlichkeit gegen den Wirkstoff","Schwere Bewusstseinsstörung – Sopor, Koma","Atemdepression"],
@@ -252,3 +252,37 @@ window.MEDS = [
  b:["Kurzer intravasaler Volumeneffekt (20–30 min)"],
  d:["> 12 J.: 500–1.000 ml i.v.","≤ 12 J.: 10 ml/kgKG i.v.","Repetition möglich"]}
 ];
+
+// Konzentrationen laut SAA und BPR 2025 (Stand 30.04.2025) – Abgleich mit dem Begleitheft am 17.12.2026
+window.MED_KONZ={
+ ass:"500 mg Trockensubstanz + 5 ml Lösungsmittel; diverse orale Formen",
+ amio:"50 mg/ml (Amp. 150 mg / 3 ml)",
+ atropin:"0,5 mg/ml (Amp. 0,5 mg / 1 ml) oder 1 mg/ml (Amp. 1 mg / 1 ml)",
+ buscopan:"20 mg/ml (Amp. 20 mg / 1 ml)",
+ dimen:"6,2 mg/ml (Amp. 62 mg / 10 ml) oder 40 mg Supp.",
+ dimet:"1 mg/ml (Amp. 4 mg / 4 ml)",
+ epi:"1 mg/ml (Amp. 1 mg / 1 ml, Stechamp. 25 mg / 25 ml)",
+ esket:"5 mg/ml (Amp. 25 mg / 5 ml), 25 mg/ml (Amp. 50 mg / 2 ml, 250 mg / 10 ml)",
+ fenta:"50 µg/ml (Amp. 100 µg / 2 ml und 500 µg / 10 ml)",
+ furo:"10 mg/ml (Amp. 20 mg / 2 ml, 40 mg / 4 ml)",
+ glucagon:"i.m. 1 mg/ml (Pulver + Lösungsmittel), nasal 3 mg",
+ glucose:"10 %, 20 %, 40 % u. a.",
+ gtn:"0,4 mg / Hub",
+ heparin:"25.000 I.E./ml (Amp. 5.000 I.E. / 0,2 ml)",
+ ibu:"Saft 20 mg/ml und 40 mg/ml, Supp. 75/125/150/250 mg, i.v. 4 mg/ml (400 mg/100 ml) und 6 mg/ml (600 mg/100 ml)",
+ ipra:"250 µg oder 500 µg / 2 ml Inhalationslösung",
+ lido:"2 %: 20 mg/ml (Amp. 100 mg / 5 ml) · 1 %: 10 mg/ml",
+ meto:"1 mg/ml (Amp. 5 mg / 5 ml)",
+ mida:"1 mg/ml (i.v.), 5 mg/ml (i.n./i.m.), Buccolam® 5 mg/ml",
+ morphin:"10 mg/ml (Amp. 10 mg / 1 ml), 20 mg/ml (Amp. 20 mg / 1 ml)",
+ nalbu:"10 mg/ml (Amp. 20 mg / 2 ml)",
+ naloxon:"0,4 mg/ml (Amp. 0,4 mg / 1 ml)",
+ para:"10 mg/ml (Kurzinfusion 1 g / 100 ml, 0,5 g / 50 ml), Supp. 75/125/250/500 mg",
+ pred:"50 mg/ml (z. B. 250 mg / 5 ml), Supp./Rektalkapsel 100 mg",
+ salbu:"1,25 mg / 2,5 ml Fertiginhalat",
+ o2:"0,5–15 l/min, FiO2 0,21–1,0",
+ txa:"100 mg/ml (Amp. 500 mg / 5 ml, 1.000 mg / 10 ml)",
+ urapidil:"5 mg/ml (Amp. 25 mg / 5 ml, 50 mg / 10 ml)"
+};
+// Medikamente, die im Kompendium (Begleitheft) stehen, aber nicht in der SAA und BPR 2025
+window.MED_NUR_KOMPENDIUM={ketamin:1,ondan:1};
